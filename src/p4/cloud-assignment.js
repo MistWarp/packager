@@ -5,6 +5,7 @@ const CLOUD_ID = /^[a-z0-9]{20}$/;
 const SAVED_ASSIGNMENT = /^packaged-[a-z0-9]{20}$/;
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 const ON_TURBOWARP = 'turbowarp';
+const AUTOMATIC_ID = /^(?:editor|p4|packaged)-/;
 
 const randomId = () => {
   let id = '';
@@ -18,14 +19,7 @@ const randomId = () => {
   return id;
 };
 
-const chooseId = (projectData, hasSavedSettings) => {
-  if (projectData.projectId || hasSavedSettings) {
-    return null;
-  }
-  const meta = projectData.project.analysis.meta || {};
-  const isOwnId = meta.cloudServer === 'mistwarp' && CLOUD_ID.test(meta.cloudId);
-  return `packaged-${isOwnId ? meta.cloudId : randomId()}`;
-};
+const onTurboWarp = {cloudHost: TURBOWARP_SERVER, id: null};
 
 /**
  * Decides once per project where its packaged copies keep cloud variables, and remembers it.
@@ -33,16 +27,21 @@ const chooseId = (projectData, hasSavedSettings) => {
  * @returns {{cloudHost: string, id: string|null}} A null id means "use the project ID option".
  */
 export const assignCloudServer = projectData => {
+  const {cloudServer, cloudId} = projectData.project.analysis.meta || {};
+  if (projectData.projectId) {
+    return onTurboWarp;
+  }
+  if (cloudServer === 'mistwarp' && CLOUD_ID.test(cloudId)) {
+    return {cloudHost: MISTWARP_SERVER, id: `packaged-${cloudId}`};
+  }
   const key = `PackagerOptions.cloud.${projectData.uniqueId}`;
   let saved = localStorage.getItem(key);
   if (saved !== ON_TURBOWARP && !SAVED_ASSIGNMENT.test(saved)) {
     const hasSavedSettings = localStorage.getItem(`PackagerOptions.${projectData.uniqueId}`) !== null;
-    saved = chooseId(projectData, hasSavedSettings) || ON_TURBOWARP;
+    saved = hasSavedSettings ? ON_TURBOWARP : `packaged-${randomId()}`;
     localStorage.setItem(key, saved);
   }
-  return saved === ON_TURBOWARP ?
-    {cloudHost: TURBOWARP_SERVER, id: null} :
-    {cloudHost: MISTWARP_SERVER, id: saved};
+  return saved === ON_TURBOWARP ? onTurboWarp : {cloudHost: MISTWARP_SERVER, id: saved};
 };
 
 /**
@@ -52,4 +51,18 @@ export const getCloudId = (assignment, options, defaultOptions) => {
   const isUnchanged = options.cloudVariables.cloudHost === assignment.cloudHost &&
     options.projectId === defaultOptions.projectId;
   return isUnchanged && assignment.id ? assignment.id : '';
+};
+
+/**
+ * Settings saved for one project must not make another project share its values,
+ * so only an ID or server that somebody typed is imported.
+ */
+export const keepOwnCloudId = (imported, usesAutomaticId, current) => {
+  if (!usesAutomaticId && !AUTOMATIC_ID.test(imported.projectId)) {
+    return;
+  }
+  imported.projectId = current.projectId;
+  if ([MISTWARP_SERVER, TURBOWARP_SERVER].includes(imported.cloudVariables.cloudHost)) {
+    imported.cloudVariables.cloudHost = current.cloudVariables.cloudHost;
+  }
 };

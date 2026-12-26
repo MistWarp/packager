@@ -378,9 +378,9 @@
       "string": "Use TurboWarp's server",
       "developer_comment": "Button that switches back to the server that earlier packaged copies use"
     },
-    "cloudSharing-turbowarp": {
-      "string": "This copy shares values with everything else that uses the ID {id} on TurboWarp's server, including copies you packaged earlier.",
-      "developer_comment": "{id} is the project ID"
+    "cloudSharing-id": {
+      "string": "This copy shares values with everything else that uses the ID \"{id}\" on this server, including copies you packaged earlier.",
+      "developer_comment": "{id} is the project ID from the advanced options"
     },
     "cloudVariables-ws": {
       "string": "Connect to cloud variable server"

@@ -1,5 +1,5 @@
 import {webcrypto} from 'crypto';
-import {assignCloudServer, getCloudId, MISTWARP_SERVER, TURBOWARP_SERVER} from '../../src/p4/cloud-assignment';
+import {assignCloudServer, getCloudId, keepOwnCloudId, MISTWARP_SERVER, TURBOWARP_SERVER} from '../../src/p4/cloud-assignment';
 
 const ID = 'abcdefghij0123456789';
 let items;
@@ -35,7 +35,7 @@ test('a Scratch project stays on TurboWarp', () => {
 
 test('a project with settings from an earlier version stays on TurboWarp after a reset', () => {
   items.set('PackagerOptions.@a.sb3', '{"turbo":true}');
-  expect(assignCloudServer(file('a.sb3', {cloudServer: 'mistwarp', cloudId: ID}))).toEqual(onTurboWarp);
+  expect(assignCloudServer(file('a.sb3'))).toEqual(onTurboWarp);
   items.delete('PackagerOptions.@a.sb3');
   expect(assignCloudServer(file('a.sb3'))).toEqual(onTurboWarp);
 });
@@ -44,6 +44,29 @@ test('a MistWarp file uses the same ID as copies packaged in the editor', () => 
   expect(assignCloudServer(file('a.sb3', {cloudServer: 'mistwarp', cloudId: ID})).id).toBe(`packaged-${ID}`);
   expect(assignCloudServer(file('b.sb3', {cloudServer: 'mistwarp', cloudId: '../x'})).id).not.toContain('..');
   expect(assignCloudServer(file('c.sb3', {cloudId: ID})).id).not.toContain(ID);
+});
+
+test('files with the same name keep their own IDs', () => {
+  items.set('PackagerOptions.@a.sb3', '{"turbo":true}');
+  assignCloudServer(file('a.sb3'));
+  const other = ID.split('').reverse().join('');
+  for (const cloudId of [ID, other]) {
+    expect(assignCloudServer(file('a.sb3', {cloudServer: 'mistwarp', cloudId})).id).toBe(`packaged-${cloudId}`);
+  }
+  expect(assignCloudServer(file('a.sb3'))).toEqual(onTurboWarp);
+});
+
+test('imported settings bring an ID or server only when somebody typed it', () => {
+  const current = {projectId: 'p4-@b.sb3', cloudVariables: {cloudHost: MISTWARP_SERVER}};
+  const imported = (projectId, cloudHost, usesAutomaticId = false) => {
+    const options = {projectId, cloudVariables: {cloudHost}};
+    keepOwnCloudId(options, usesAutomaticId, current);
+    return [options.projectId, options.cloudVariables.cloudHost];
+  };
+  expect(imported('p4-@a.sb3', TURBOWARP_SERVER)).toEqual(['p4-@b.sb3', MISTWARP_SERVER]);
+  expect(imported('p4-@a.sb3', 'wss://example.net')).toEqual(['p4-@b.sb3', 'wss://example.net']);
+  expect(imported('my-game', TURBOWARP_SERVER)).toEqual(['my-game', TURBOWARP_SERVER]);
+  expect(imported('my-game', TURBOWARP_SERVER, true)).toEqual(['p4-@b.sb3', MISTWARP_SERVER]);
 });
 
 test('a damaged saved choice is replaced', () => {

@@ -22,7 +22,7 @@
   import merge from './merge';
   import DropArea from './DropArea.svelte';
   import {APP_NAME} from '../packager/brand';
-  import {assignCloudServer, getCloudId, MISTWARP_SERVER, TURBOWARP_SERVER} from './cloud-assignment';
+  import {assignCloudServer, getCloudId, keepOwnCloudId, MISTWARP_SERVER, TURBOWARP_SERVER} from './cloud-assignment';
 
   export let projectData;
   export let title;
@@ -40,7 +40,10 @@
   for (const variable of cloudVariables) {
     defaultOptions.cloudVariables.custom[variable] = 'ws';
   }
-  const cloudAssignment = assignCloudServer(projectData);
+  // Without its own option for the cloud ID, the packaging engine would send the file name to our server.
+  const cloudAssignment = 'projectId' in defaultOptions.cloudVariables ?
+    assignCloudServer(projectData) :
+    {cloudHost: defaultOptions.cloudVariables.cloudHost, id: null};
   defaultOptions.cloudVariables.cloudHost = cloudAssignment.cloudHost;
   defaultOptions.app.packageName = Packager.getDefaultPackageNameFromFileName(projectData.title);
   defaultOptions.app.windowTitle = Packager.getWindowTitleFromFileName(projectData.title);
@@ -272,9 +275,12 @@
     try {
       const text = await readAsText(file);
       const parsed = JSON.parse(text);
+      const usesAutomaticId = Boolean(parsed.cloudVariables && parsed.cloudVariables.projectId);
       const deserialized = recursivelyDeserializeBlobs(parsed);
       const copiedDefaultOptions = deepClone(defaultOptions);
       const mergedWithDefaults = merge(deserialized, copiedDefaultOptions);
+
+      keepOwnCloudId(mergedWithDefaults, usesAutomaticId, $options);
 
       const isUnsafe = Packager.usesUnsafeOptions(mergedWithDefaults);
       if (!isUnsafe || confirm($_('options.confirmImportUnsafe'))) {
@@ -690,7 +696,7 @@
             <!-- ws:localhost:8080 -->
             <input type="text" bind:value={$options.cloudVariables.cloudHost} pattern="wss?:.*">
           </label>
-          {#if $options.cloudVariables.cloudHost === MISTWARP_SERVER}
+          {#if getCloudId(cloudAssignment, $options, defaultOptions)}
             <p>{$_('options.cloudSharing-help')}</p>
             <p>{$_('options.cloudSharing-page')}</p>
             <p>{$_('options.cloudSharing-earlier')}</p>
@@ -700,8 +706,8 @@
               }}
               text={$_('options.cloudSharing-useTurboWarp')}
             />
-          {:else if $options.cloudVariables.cloudHost === TURBOWARP_SERVER}
-            <p>{$_('options.cloudSharing-turbowarp').replace('{id}', $options.projectId)}</p>
+          {:else}
+            <p>{$_('options.cloudSharing-id').replace('{id}', $options.projectId)}</p>
           {/if}
         </div>
       {/if}
