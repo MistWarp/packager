@@ -2,7 +2,7 @@
   import Section from './Section.svelte';
   import {_} from '../locales';
   import {getJSZip} from '@packager/packager/packager';
-  import downloadURL from './download-url';
+  import downloadURL, {createDownloadURL} from './download-url';
   import {isChromeOS} from './environment';
 
   export let name;
@@ -29,7 +29,7 @@
       });
       const newFileName = name.replace(/\.html$/, '.zip');
   
-      const blobURL = URL.createObjectURL(zippedBlob);
+      const blobURL = createDownloadURL(zippedBlob);
       downloadURL(newFileName, blobURL);
       setTimeout(() => URL.revokeObjectURL(blobURL), 4000);
     } catch (e) {

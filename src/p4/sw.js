@@ -12,7 +12,7 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(i => i !== CACHE_NAME).map(i => caches.delete(i))))
+    caches.keys().then(keys => Promise.all(keys.filter(i => i.startsWith('p4-') && i !== CACHE_NAME).map(i => caches.delete(i))))
   );
 });
 

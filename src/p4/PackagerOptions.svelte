@@ -16,7 +16,7 @@
   import deepClone from './deep-clone';
   import Packager from '@packager/packager/web/export';
   import Task from './task';
-  import downloadURL from './download-url';
+  import downloadURL, {createDownloadURL} from './download-url';
   import {recursivelySerializeBlobs, recursivelyDeserializeBlobs} from './blob-serializer';
   import {readAsText} from '@packager/common/readers';
   import merge from './merge';
@@ -170,7 +170,7 @@
     result.blob = new Blob([result.data], {
       type: result.type
     });
-    result.url = URL.createObjectURL(result.blob);
+    result.url = createDownloadURL(result.blob);
     return result;
   };
 
