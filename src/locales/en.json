@@ -382,6 +382,10 @@
       "string": "This copy shares values with everything else that uses the ID \"{id}\" on this server, including copies you packaged earlier.",
       "developer_comment": "{id} is the project ID from the advanced options"
     },
+    "cloudSharing-privacy": {
+      "string": "Cloud values are public, and anyone who plays your packaged project connects to {server}. Mention this if you write a privacy policy.",
+      "developer_comment": "{server} is the address of the cloud variable server"
+    },
     "cloudVariables-ws": {
       "string": "Connect to cloud variable server"
     },

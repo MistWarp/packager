@@ -709,6 +709,7 @@
           {:else}
             <p>{$_('options.cloudSharing-id').replace('{id}', $options.projectId)}</p>
           {/if}
+          <p>{$_('options.cloudSharing-privacy').replace('{server}', $options.cloudVariables.cloudHost.replace(/^wss?:\/\//, ''))}</p>
         </div>
       {/if}
 
