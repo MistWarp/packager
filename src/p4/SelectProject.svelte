@@ -8,9 +8,11 @@
   import ImportingProject from './ImportProject.svelte';
   import writablePersistentStore from './persistent-store';
   import {progress, currentTask} from './stores';
-  import {UserError} from '@packager/common/errors';
+  import {AbortError, UserError} from '@packager/common/errors';
   import getProjectMetadata from './get-project-metadata';
-  import loadProject from '@packager/packager/load-project';
+  import {downloadProject} from '@packager/packager/download-project';
+  import request from '@packager/common/request';
+  import {readAsArrayBuffer} from '@packager/common/readers';
   import {extractProjectId, isValidURL, getTitleFromURL} from './url-utils';
   import Task from './task';
   import importExternalProject from './import-external-project';
@@ -145,6 +147,22 @@
       }
     };
 
+    const loadBuffer = async buffer => {
+      if (task.aborted) throw new AbortError();
+      const controller = typeof AbortController === 'function' && new AbortController();
+      if (controller) task.whenAbort(() => controller.abort());
+      return downloadProject(buffer, progressCallback, controller ? controller.signal : undefined);
+    };
+    const loadURL = async url => {
+      if (task.aborted) throw new AbortError();
+      return loadBuffer(await request({
+        url,
+        type: 'arraybuffer',
+        abortTarget: task,
+        progressCallback: value => progressCallback('fetch', value)
+      }));
+    };
+
     if ($type === 'id') {
       id = $projectId;
       if (!id) {
@@ -159,9 +177,8 @@
       projectTitle = metadata.title;
 
       task.setProgressText($_('progress.loadingProjectData'));
-      const {promise: loadProjectPromise, terminate} = await loadProject.fromID(id, token, progressCallback);
-      task.whenAbort(terminate);
-      project = await loadProjectPromise;
+      const query = token ? '?token=' + encodeURIComponent(token) : '';
+      project = await loadURL('https://projects.scratch.mit.edu/' + id + query);
     } else if ($type === 'file') {
       const files = fileInputElement.files;
       const file = files && files[0];
@@ -171,7 +188,7 @@
       uniqueId = `@${file.name}`;
       projectTitle = file.name;
       task.setProgressText($_('progress.compressingProject'));
-      project = await (await loadProject.fromFile(file, progressCallback)).promise;
+      project = await loadBuffer(await readAsArrayBuffer(file));
     } else if ($type === 'url') {
       const url = $projectUrl;
       if (!isValidURL(url)) {
@@ -180,7 +197,7 @@
       uniqueId = `$${url}`;
       projectTitle = getTitleFromURL(url);
       task.setProgressText($_('progress.loadingProjectData'));
-      project = await (await loadProject.fromURL(url, progressCallback)).promise;
+      project = await loadURL(url);
     } else {
       throw new Error('Unknown type');
     }

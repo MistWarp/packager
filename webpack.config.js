@@ -94,14 +94,18 @@ const makeScaffolding = ({full}) => ({
     modules: engineModules,
     alias: {
       ...engineAliases,
-      'text-encoding$': path.join(engine, 'scaffolding', 'text-encoding'),
-      'htmlparser2$': path.join(engine, 'scaffolding', 'htmlparser2'),
-      'scratch-translate-extension-languages$': path.join(engine, 'scaffolding', 'scratch-translate-extension-languages', 'languages.json'),
-      'scratch-parser$': path.join(engine, 'scaffolding', 'scratch-parser')
-    }
+      'text-encoding$': path.resolve(engine, '../lib/native-text-encoding.js')
+    },
+    extensions: ['.js', '.json', '.wasm', '.ts']
   },
   module: {
     rules: [
+      {
+        test: /\.ts$/,
+        include: path.resolve(engine, '../modules/paused-audio'),
+        loader: 'babel-loader',
+        options: {configFile: false, babelrc: false, plugins: ['@babel/plugin-transform-typescript'], presets: ['@babel/preset-env']}
+      },
       makeJavascriptRule(),
       makeRoturSdkRule(),
       {
