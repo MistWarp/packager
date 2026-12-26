@@ -364,6 +364,24 @@
       "string": "Cloud host",
       "developer_comment": "Option to use configure which cloud variable server to connect to"
     },
+    "cloudSharing-help": {
+      "string": "All copies you package from this project share their values with each other, but not with a project page.",
+      "developer_comment": "Shown under the cloud host when the default MistWarp server is used"
+    },
+    "cloudSharing-page": {
+      "string": "To share values with your project's page on MistWarp, package it from the MistWarp editor instead."
+    },
+    "cloudSharing-earlier": {
+      "string": "If you packaged this project before, those copies use TurboWarp's server and keep separate values."
+    },
+    "cloudSharing-useTurboWarp": {
+      "string": "Use TurboWarp's server",
+      "developer_comment": "Button that switches back to the server that earlier packaged copies use"
+    },
+    "cloudSharing-turbowarp": {
+      "string": "This copy shares values with everything else that uses the ID {id} on TurboWarp's server, including copies you packaged earlier.",
+      "developer_comment": "{id} is the project ID"
+    },
     "cloudVariables-ws": {
       "string": "Connect to cloud variable server"
     },

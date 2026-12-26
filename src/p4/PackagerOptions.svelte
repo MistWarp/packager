@@ -22,6 +22,7 @@
   import merge from './merge';
   import DropArea from './DropArea.svelte';
   import {APP_NAME} from '../packager/brand';
+  import {assignCloudServer, getCloudId, MISTWARP_SERVER, TURBOWARP_SERVER} from './cloud-assignment';
 
   export let projectData;
   export let title;
@@ -39,6 +40,8 @@
   for (const variable of cloudVariables) {
     defaultOptions.cloudVariables.custom[variable] = 'ws';
   }
+  const cloudAssignment = assignCloudServer(projectData);
+  defaultOptions.cloudVariables.cloudHost = cloudAssignment.cloudHost;
   defaultOptions.app.packageName = Packager.getDefaultPackageNameFromFileName(projectData.title);
   defaultOptions.app.windowTitle = Packager.getWindowTitleFromFileName(projectData.title);
   defaultOptions.extensions = projectData.project.analysis.extensions;
@@ -179,6 +182,7 @@
     const task = new Task();
     const optionsClone = deepClone($options);
     optionsClone.csp = optionsClone.custom.csp;
+    optionsClone.cloudVariables.projectId = getCloudId(cloudAssignment, optionsClone, defaultOptions);
     result = await task.do(runPackager(task, optionsClone));
     task.done();
 
@@ -198,6 +202,7 @@
     const task = new Task();
     const optionsClone = deepClone($options);
     optionsClone.csp = optionsClone.custom.csp;
+    optionsClone.cloudVariables.projectId = getCloudId(cloudAssignment, optionsClone, defaultOptions);
     optionsClone.target = 'html';
     try {
       result = await task.do(runPackager(task, optionsClone));
@@ -685,6 +690,19 @@
             <!-- ws:localhost:8080 -->
             <input type="text" bind:value={$options.cloudVariables.cloudHost} pattern="wss?:.*">
           </label>
+          {#if $options.cloudVariables.cloudHost === MISTWARP_SERVER}
+            <p>{$_('options.cloudSharing-help')}</p>
+            <p>{$_('options.cloudSharing-page')}</p>
+            <p>{$_('options.cloudSharing-earlier')}</p>
+            <Button
+              on:click={() => {
+                $options.cloudVariables.cloudHost = TURBOWARP_SERVER;
+              }}
+              text={$_('options.cloudSharing-useTurboWarp')}
+            />
+          {:else if $options.cloudVariables.cloudHost === TURBOWARP_SERVER}
+            <p>{$_('options.cloudSharing-turbowarp').replace('{id}', $options.projectId)}</p>
+          {/if}
         </div>
       {/if}
 
