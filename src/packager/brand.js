@@ -48,5 +48,5 @@ https://www.mozilla.org/en-US/MPL/2.0/.`,
     link: 'https://github.com/MistWarp/packager/issues'
   },
   DONATE: 'https://patreon.com/mistium',
-  PRIVACY_POLICY: 'https://turbowarp.org/privacy.html',
+  PRIVACY_POLICY: 'https://mistwarp.org/privacy',
 };
