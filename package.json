@@ -1,6 +1,6 @@
 {
   "name": "@turbowarp/packager",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Converts Scratch projects into HTML files, zip archives, or executable programs for Windows, macOS, and Linux.",
   "main": "dist/packager.js",
   "scripts": {
@@ -44,6 +44,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.16.5",
+    "@babel/plugin-transform-typescript": "^7.25.2",
     "@babel/preset-env": "^7.16.5",
     "@turbowarp/scratch-storage": "^0.0.202403251715",
     "@turbowarp/scratch-svg-renderer": "^1.0.0-202401111326-62c0f26",
@@ -60,9 +61,9 @@
     "rimraf": "^2.7.1",
     "fake-indexeddb": "^6.2.5",
     "rotur-sdk": "^3.9.1",
-    "scratch-audio": "github:MistWarp/scratch-audio#develop",
-    "scratch-render": "github:MistWarp/scratch-render#develop",
-    "scratch-vm": "github:MistWarp/scratch-vm#develop",
+    "scratch-audio": "https://codeload.github.com/MistWarp/scratch-audio/tar.gz/cf0965f3dd17062107b670262773b94b30fd3a27",
+    "scratch-render": "https://codeload.github.com/MistWarp/scratch-render/tar.gz/4e3af8b8dcb7e992b93f0d7b9a0ea91a8302111a",
+    "scratch-vm": "https://codeload.github.com/MistWarp/scratch-vm/tar.gz/aa2e39448367bc67749edea96865f35450e1521b",
     "style-loader": "^2.0.0",
     "svelte": "^3.44.3",
     "svelte-loader": "^3.1.2",

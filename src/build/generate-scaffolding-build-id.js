@@ -16,6 +16,10 @@ const files = [
   __filename,
   // The engine is scratch-gui's; hash it from there so a change over here still
   // invalidates every packaged project's cached runtime.
+  path.resolve(engine, '../lib/native-text-encoding.js'),
+  path.resolve(engine, '../lib/rotur/project-methods.js'),
+  path.resolve(engine, '../lib/constants/brand.js'),
+  ...getAllFiles('../modules/paused-audio/**/*', engine),
   ...getAllFiles('./{scaffolding,addons,common,packager}/**/*', engine),
   path.join(root, 'src', 'build', 'packager-runtime.js'),
   path.join(root, 'src', 'packager', 'brand.js'),
