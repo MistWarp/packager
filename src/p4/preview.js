@@ -4,7 +4,27 @@ import {_} from '../locales';
 
 const origin = isStandalone ? '*' : location.origin;
 
-const getPreviewSource = () => `<!DOCTYPE html>
+export const PREVIEW_SANDBOX = [
+  'allow-scripts',
+  'allow-forms',
+  'allow-modals',
+  'allow-pointer-lock',
+  'allow-downloads',
+  'allow-popups',
+  'allow-popups-to-escape-sandbox'
+].join(' ');
+
+const PREVIEW_FEATURES = [
+  'autoplay',
+  'camera',
+  'clipboard-read',
+  'clipboard-write',
+  'fullscreen',
+  'gamepad',
+  'microphone'
+].map((feature) => `${feature} *`).join('; ');
+
+export const getPreviewSource = () => `<!DOCTYPE html>
 <html>
 <head>
   <title>${escapeXML(_.translate('preview.loading'))}</title>
@@ -44,6 +64,14 @@ const getPreviewSource = () => `<!DOCTYPE html>
   [hidden] {
     display: none;
   }
+  .preview-project {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
   </style>
 </head>
 <body>
@@ -76,9 +104,15 @@ const getPreviewSource = () => `<!DOCTYPE html>
         hasRun = true;
         const fr = new FileReader();
         fr.onload = () => {
-          document.open();
-          document.write(fr.result);
-          document.close(); // fixes poor performance in firefox
+          const frame = document.createElement("iframe");
+          frame.className = "preview-project";
+          frame.setAttribute("sandbox", ${JSON.stringify(PREVIEW_SANDBOX)});
+          frame.allow = ${JSON.stringify(PREVIEW_FEATURES)};
+          frame.srcdoc = fr.result;
+          frame.onload = () => frame.focus();
+          document.title = ${JSON.stringify(_.translate('options.preview'))};
+          document.body.textContent = "";
+          document.body.appendChild(frame);
         };
         fr.onerror = () => {
           err("Something went wrong reading the file: " + fr.error);
