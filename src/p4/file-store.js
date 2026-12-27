@@ -63,13 +63,17 @@ const resetAll = () => db.deleteEverything();
 
 const writableFileStore = (key) => {
   let hasQueried = false;
+  let current = null;
+  let hasChanged = false;
+  const save = (file) => set(key, file)
+    .catch((err) => {
+      console.warn(err);
+    });
   const store = writable(null, () => {
     const unsubscribe = store.subscribe((file) => {
+      current = file;
       if (hasQueried) {
-        set(key, file)
-          .catch((err) => {
-            console.warn(err);
-          });
+        save(file);
       }
     });
     return unsubscribe;
@@ -77,11 +81,23 @@ const writableFileStore = (key) => {
   get(key)
     .then((value) => {
       hasQueried = true;
-      if (value) {
+      if (hasChanged) {
+        // Chosen before the stored file was read, so it has not been saved yet.
+        save(current);
+      } else if (value) {
         store.set(value);
       }
     });
-  return store;
+  return {
+    ...store,
+    // Inputs write their file back when they appear. That is not a change, and must not discard a finished package.
+    set: (file) => {
+      if (file !== current) {
+        hasChanged = true;
+        store.set(file);
+      }
+    }
+  };
 };
 
 export default {

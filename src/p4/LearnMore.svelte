@@ -1,19 +1,22 @@
 <script>
   import {_} from '../locales/';
+  import Icon from './Icon.svelte';
 
-  export let slug;
-  export let href;
-
-  const link = slug ? `https://docs.turbowarp.org/${slug}` : href;
+  export let slug = '';
+  export let href = `https://docs.turbowarp.org/${slug}`;
 </script>
 
 <style>
   a {
-    text-decoration: none;
+    display: inline-flex;
+    padding: 6px;
+    margin: -6px 0;
+    vertical-align: middle;
+    color: var(--faint);
   }
   a:hover {
-    text-decoration: underline;
+    color: var(--accent-text);
   }
 </style>
 
-<a href={link} title={$_('options.learnMore')} target="_blank" rel="noopener noreferrer">(?)</a>
+<a {href} title={$_('options.learnMore')} aria-label={$_('options.learnMore')} target="_blank" rel="noopener noreferrer"><Icon name="circle-help" size={15} /></a>
