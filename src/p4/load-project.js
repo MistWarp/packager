@@ -5,6 +5,7 @@ import {readAsArrayBuffer} from '@packager/common/readers';
 import getProjectMetadata from './get-project-metadata';
 import {getTitleFromURL, parseProjectLink} from './url-utils';
 import {isMistWarpFile} from './open-files';
+import {checkEntrySizes, checkProjectSize, openAnySize} from './large-projects';
 import {_} from '../locales';
 
 const readSource = async (task, source) => {
@@ -82,15 +83,29 @@ const loadProject = async (task, source) => {
     }
   };
   try {
-    const project = isMistWarp ?
-      await (await import(/* webpackChunkName: "open-mwp" */ './open-mwp')).default(buffer, controller.signal) :
-      buffer;
+    const open = async (anySize) => {
+      if (isMistWarp) {
+        const {default: openMwp} = await import(/* webpackChunkName: "open-mwp" */ './open-mwp');
+        return openMwp(buffer, {signal: controller.signal, anySize});
+      }
+      if (!anySize) checkProjectSize(buffer);
+      await checkEntrySizes(buffer);
+      return buffer;
+    };
+    const project = await openAnySize(source.file || buffer, (anySize) => open(anySize).catch((e) => {
+      throw task.aborted ? new AbortError() : e;
+    }));
     return {
       ...details,
       size: buffer.byteLength,
       project: await downloadProject(project, onProgress, controller.signal)
     };
   } catch (e) {
+    if (e && e.declined) {
+      task.done();
+      task.abort();
+      throw new AbortError();
+    }
     if (source.file && !task.aborted && !(e && (e.url || e.name === 'ChunkLoadError'))) {
       console.error(e);
       throw new UserError(_.translate('start.damaged'));

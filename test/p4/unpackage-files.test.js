@@ -8,6 +8,8 @@ jest.mock('@packager/../lib/unpackager.js', () => ({
     return {type: 'sb3', data: new Uint8Array([1])};
   })
 }), {virtual: false});
+jest.mock('../../src/locales', () => ({_: {translate: (key) => key}}));
+import unpackage from '@packager/../lib/unpackager.js';
 import {createItems, unpackageItems} from '../../src/p4/unpackage-files';
 
 beforeEach(() => jest.spyOn(console, 'error').mockImplementation(() => {}));
@@ -28,4 +30,23 @@ test('cancelled files are skipped', async () => {
     if (items[0].status === 'busy') items[1].status = 'cancelled';
   }});
   expect(items.map(({status}) => status)).toEqual(['done', 'cancelled']);
+});
+
+describe('very large files', () => {
+  const tooLarge = () => Object.assign(new Error('large'), {code: 'project_too_large', part: 'project'});
+  const openLarge = async (file, {anySize}) => {
+    if (!anySize) throw tooLarge();
+    return {type: 'sb3', data: new Uint8Array([1])};
+  };
+
+  test.each([[true, 'done', 1], [false, 'cancelled', 0]])('ask first (%s)', async (reply, status, projects) => {
+    unpackage.mockImplementationOnce(openLarge).mockImplementationOnce(openLarge);
+    global.confirm = jest.fn(() => reply);
+    const items = createItems([{name: 'big.html'}]);
+    await unpackageItems(items, {onChange: () => {}});
+    unpackage.mockReset();
+    expect(global.confirm).toHaveBeenCalledTimes(1);
+    expect(items[0].status).toBe(status);
+    expect(items.filter(({project}) => project)).toHaveLength(projects);
+  });
 });

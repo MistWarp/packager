@@ -1,5 +1,6 @@
 import unpackage from '@packager/../lib/unpackager.js';
 import {isProjectFile} from './open-files';
+import {approveSize, openAnySize} from './large-projects';
 
 const PACKAGED_EXTENSION = /\.(html?|zip)$/i;
 
@@ -23,10 +24,19 @@ export const unpackageItems = async (items, {onChange}) => {
     onChange();
     await pause();
     try {
-      const {type, data} = await unpackage(item.file);
-      item.project = new File([data], `${item.name.replace(PACKAGED_EXTENSION, '')}.${type}`);
+      item.project = await openAnySize(item.file, async (anySize) => {
+        const {type, data} = await unpackage(item.file, {anySize});
+        const project = new File([data], `${item.name.replace(PACKAGED_EXTENSION, '')}.${type}`);
+        if (anySize) approveSize(project);
+        return project;
+      });
       item.status = 'done';
     } catch (e) {
+      if (e && e.declined) {
+        item.status = 'cancelled';
+        onChange();
+        continue;
+      }
       console.error(e);
       item.problem = e && e.code;
       item.status = 'failed';
