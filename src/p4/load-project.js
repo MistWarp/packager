@@ -5,7 +5,7 @@ import {readAsArrayBuffer} from '@packager/common/readers';
 import getProjectMetadata from './get-project-metadata';
 import {getTitleFromURL, parseProjectLink} from './url-utils';
 import {isMistWarpFile} from './open-files';
-import {checkProjectSize, openAnySize} from './large-projects';
+import {checkEntrySizes, checkProjectSize, openAnySize} from './large-projects';
 import {_} from '../locales';
 
 const readSource = async (task, source) => {
@@ -89,6 +89,7 @@ const loadProject = async (task, source) => {
         return openMwp(buffer, {signal: controller.signal, anySize});
       }
       if (!anySize) checkProjectSize(buffer);
+      await checkEntrySizes(buffer);
       return buffer;
     };
     const project = await openAnySize(source.file || buffer, (anySize) => open(anySize).catch((e) => {
