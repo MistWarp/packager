@@ -7,6 +7,7 @@ module.exports = {
   // As in webpack.config.js: engine sources resolve against our dependencies,
   // wherever the engine is checked out.
   moduleDirectories: [path.resolve(__dirname, 'node_modules'), 'node_modules'],
+  transform: {'\\.[jt]s$': ['babel-jest', {configFile: path.resolve(__dirname, 'babel.config.js')}]},
   moduleNameMapper: {
     // The packaging engine lives in scratch-gui; see src/build/engine-path.js.
     '^@packager/(.*)$': `${engine}/$1`,

@@ -790,6 +790,9 @@
     "load": {
       "string": "Load"
     },
+    "large": {
+      "string": "This project is very large. Opening it may use a lot of memory and crash this tab. Open it anyway?"
+    },
     "packageHeading": {
       "string": "Package"
     },
