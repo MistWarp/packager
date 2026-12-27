@@ -1,6 +1,6 @@
 {
   "name": "@turbowarp/packager",
-  "version": "3.3.0",
+  "version": "3.3.1",
   "description": "Converts Scratch projects into HTML files, zip archives, or executable programs for Windows, macOS, and Linux.",
   "main": "dist/packager.js",
   "scripts": {
@@ -62,6 +62,7 @@
     "isomorphic-git": "^1.45.16",
     "jest": "^27.4.5",
     "libopus-wasm": "0.5.1",
+    "pako": "1.0.11",
     "rimraf": "^2.7.1",
     "rotur-sdk": "^3.9.1",
     "scratch-audio": "https://codeload.github.com/MistWarp/scratch-audio/tar.gz/cf0965f3dd17062107b670262773b94b30fd3a27",
