@@ -1,248 +1,320 @@
 <script>
-  import {_} from '../locales/';
-  import {fade} from 'svelte/transition';
-  import ComplexMessage from './ComplexMessage.svelte';
-  import Section from './Section.svelte';
-  import SelectProject from './SelectProject.svelte';
-  import SelectLocale from './SelectLocale.svelte';
-  import SelectTheme from './SelectTheme.svelte';
-  import Progress from './Progress.svelte';
-  import Modals from './Modals.svelte';
-  import News from './News.svelte';
-  import {progress, theme, error} from './stores';
-  import {isSupported, isSafari, isStandalone, version} from './environment';
+  import './style.css';
+  import {onDestroy, onMount} from 'svelte';
+  import {_, locale, localeNames} from '../locales/';
+  import {UserError} from '@packager/common/errors';
+  import SiteHeader from './SiteHeader.svelte';
+  import WorkshopTabs from './WorkshopTabs.svelte';
+  import Start from './Start.svelte';
+  import Unpackage from './Unpackage.svelte';
+  import ErrorMessage from './ErrorMessage.svelte';
+  import ImportingProject from './ImportProject.svelte';
+  import Task from './task';
+  import loadProject from './load-project';
+  import importExternalProject from './import-external-project';
+  import {PACKAGED_TYPES, PROJECT_TYPES, isProjectFile, sortFiles} from './open-files';
+  import {currentTask, error, theme} from './stores';
+  import {getAccentVariables, siteAppearance} from './site-theme';
+  import {isSupported, isStandalone, version} from './environment';
   import {
     APP_NAME,
+    DONATE,
     FEEDBACK_PRIMARY,
     FEEDBACK_SECONDARY,
-    ACCENT_COLOR,
+    PRIVACY_POLICY,
     SOURCE_CODE,
-    WEBSITE,
-    DONATE,
-    PRIVACY_POLICY
+    WEBSITE
   } from '../packager/brand';
 
-  let projectData;
+  // The old addresses have no community site beside them.
+  const site = location.pathname.startsWith('/package') || location.pathname.startsWith('/unpackage') ?
+    '' : new URL(WEBSITE).origin;
+  const startsUnpackaging = location.pathname.startsWith('/unpackage');
+  const linkInAddress = /^#\d+$/.test(location.hash) ? location.hash.substring(1) : '';
 
   const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
   let systemTheme = darkMedia.matches ? 'dark' : 'light';
-  if (darkMedia.addEventListener) {
-    darkMedia.addEventListener('change', () => {
-      systemTheme = darkMedia.matches ? 'dark' : 'light';
-    });
+  const updateSystemTheme = () => {
+    systemTheme = darkMedia.matches ? 'dark' : 'light';
+  };
+  if (darkMedia.addEventListener) darkMedia.addEventListener('change', updateSystemTheme);
+  $: appearance = $theme === 'system' ? siteAppearance || systemTheme : $theme;
+  $: {
+    document.documentElement.setAttribute('theme', appearance);
+    for (const [name, value] of Object.entries(getAccentVariables(appearance))) {
+      document.documentElement.style.setProperty(name, value);
+    }
   }
-  $: document.documentElement.setAttribute('theme', $theme === 'system' ? systemTheme : $theme);
 
-  let modalVisible = false;
-
-  const defaultTitle = document.title;
+  let projectData = null;
+  let packagedFiles = null;
+  let isImportingProject = false;
+  let optionsPage;
+  let unpackagePage;
   let title = '';
+  const defaultTitle = document.title;
   $: document.title = projectData && title ? `${title} - ${APP_NAME}` : defaultTitle;
 
   const getPackagerOptionsComponent = () => import(
     /* webpackChunkName: "packager-options-ui" */
     './PackagerOptions.svelte'
-  ).catch((err) => {
-    $error = err;
+  );
+  // We know for sure we will need this component very soon, so start loading it immediately.
+  getPackagerOptionsComponent().catch(() => {});
+
+  const goToStart = () => {
+    currentTask.abort();
+    $error = null;
+    projectData = null;
+    packagedFiles = null;
+    window.scrollTo(0, 0);
+  };
+
+  const load = async (source) => {
+    goToStart();
+    const task = new Task();
+    try {
+      const loaded = await task.do(loadProject(task, source));
+      task.done();
+      projectData = loaded;
+      window.scrollTo(0, 0);
+    } catch (e) {
+      // The task already reported this.
+    }
+  };
+
+  const openFiles = (fileList) => {
+    const {action, files} = sortFiles(Array.from(fileList), {acceptSettings: !!projectData});
+    if (action === 'package') {
+      rememberFile(files[0]);
+      load({file: files[0]});
+    } else if (action === 'unpackage') {
+      if (packagedFiles) {
+        unpackagePage.add(files);
+      } else {
+        goToStart();
+        packagedFiles = files;
+      }
+    } else if (action === 'settings') {
+      optionsPage.importOptionsFromFile(files[0]);
+    } else if (action === 'too-many') {
+      $error = new UserError($_('start.oneProject'));
+    } else if (files.length) {
+      $error = new UserError($_('start.wrongType').replace('{types}', [...PROJECT_TYPES, ...PACKAGED_TYPES].join(', ')));
+    }
+  };
+
+  importExternalProject({
+    onStartImporting: () => {
+      isImportingProject = true;
+    },
+    onCancelImporting: () => {
+      isImportingProject = false;
+    },
+    onFinishImporting: (files) => {
+      if (isImportingProject) {
+        isImportingProject = false;
+        load({file: files[0]});
+      }
+    }
   });
 
-  // We know for sure we will need this component very soon, so start loading it immediately.
-  getPackagerOptionsComponent();
+  // This is used to remember files between reloads in some browsers (currently only Firefox)
+  // This element is defined in the HTML of template.ejs because some browsers won't
+  // autocomplete file inputs generated by JS.
+  const inputForRememberingProjectFile = document.querySelector('.input-for-remembering-project-file');
+  const rememberFile = (file) => {
+    if (inputForRememberingProjectFile) {
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      inputForRememberingProjectFile.files = transfer.files;
+    }
+  };
+  let rememberedFile = null;
+  onMount(() => {
+    const file = inputForRememberingProjectFile && inputForRememberingProjectFile.files[0];
+    if (file && isProjectFile(file.name)) rememberedFile = file;
+  });
+
+  let dropping = false;
+  const hasFiles = (e) => e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files');
+  const handleDragOver = (e) => {
+    if (hasFiles(e)) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+      dropping = true;
+    }
+  };
+  const handleDragLeave = (e) => {
+    if (!e.relatedTarget) dropping = false;
+  };
+  const handleDrop = (e) => {
+    dropping = false;
+    if (hasFiles(e)) {
+      e.preventDefault();
+      if (isSupported) openFiles(e.dataTransfer.files);
+    }
+  };
+
+  onDestroy(() => {
+    if (darkMedia.removeEventListener) darkMedia.removeEventListener('change', updateSystemTheme);
+  });
 </script>
 
 <style>
-  :root {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    background: white;
-    color: black;
-  }
-  :global([theme="dark"]) {
-    background: #111;
-    color: #eee;
-    color-scheme: dark;
-  }
-  :global(a) {
-    color: blue;
-  }
-  :global([theme="dark"] a) {
-    color: #56b2ff;
-  }
-  :global(a:active) {
-    color: red;
-  }
-  :global(input[type="text"]),
-  :global(input[type="number"]),
-  :global(textarea) {
-    padding: 2px;
-  }
-  :global(input[type="text"]),
-  :global(input[type="number"]),
-  :global(textarea),
-  :global(.is-not-safari select) {
-    background-color: white;
-    color: black;
-    border: 1px solid rgb(160, 160, 160);
-    border-radius: 2px;
-  }
-  :global(.is-not-safari select:hover) {
-    border-color: rgb(30, 30, 30);
-  }
-  :global([theme="dark"] input[type="text"]),
-  :global([theme="dark"] input[type="number"]),
-  :global([theme="dark"] textarea),
-  :global([theme="dark"] .is-not-safari select) {
-    background-color: #333;
-    color: white;
-    border-color: #888;
-  }
-  :global([theme="dark"] .is-not-safari select:hover) {
-    border-color: #bbb;
-  }
-  :global(p), :global(h1), :global(h2), :global(h3) {
-    margin: 12px 0;
-  }
-  :global(summary) {
-    cursor: pointer;
-  }
-  :global(input) {
-    font-size: 0.8em;
-  }
   main {
-    padding-bottom: 10px;
+    flex: 1;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 24px 56px;
   }
   footer {
-    text-align: center;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 18px 24px 28px;
+    color: var(--faint);
+    font-size: 13px;
   }
-  footer > div {
-    margin-top: 12px;
+  footer.above-actions {
+    display: none;
   }
-  .disclaimer {
-    font-style: italic;
+  .links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
   }
-  .version {
-    font-size: small;
-    opacity: 0.8;
+  .links a {
+    color: var(--dim);
+    text-decoration: none;
   }
-  .version a {
-    color: inherit;
+  .links a:hover {
+    text-decoration: underline;
+  }
+  .links .select {
+    height: 34px;
+    font-size: 13px;
+  }
+  .links label:first-of-type {
+    margin-inline-start: auto;
+  }
+  footer p {
+    margin-top: 10px;
+  }
+  @media (min-width: 761px) {
+    footer.above-actions {
+      display: block;
+    }
+  }
+  @media (max-width: 760px) {
+    main {
+      padding: 18px 14px 32px;
+    }
+    footer {
+      padding: 18px 14px 28px;
+    }
+    .links label:first-of-type {
+      margin-inline-start: 0;
+    }
+    .links .select {
+      height: 44px;
+      max-width: 42vw;
+    }
   }
 </style>
 
-<Modals bind:modalVisible={modalVisible} />
+<svelte:window on:dragover={handleDragOver} on:dragleave={handleDragLeave} on:drop={handleDrop} />
 
-<main aria-hidden={modalVisible} class:is-not-safari={!isSafari}>
-  <Section accent={ACCENT_COLOR}>
-    <div>
-      <h1>{APP_NAME}</h1>
-      {#if version}
-        <p class="version">
-          {version}
-          {#if isStandalone}
-            - <a href={WEBSITE}>{WEBSITE}</a>
-          {/if}
-        </p>
-      {/if}
-      <p>{$_('p4.description1')}</p>
-      <p>
-        <ComplexMessage
-          message={$_('p4.description2')}
-          values={{
-            embedding: {
-              text: $_('p4.description2-embedding'),
-              href: 'https://docs.turbowarp.org/embedding'
-            }
-          }}
-        />
-      </p>
-      <p>
-        <ComplexMessage
-          message={$_('p4.description3')}
-          values={{
-            // These placeholders are named this way for legacy reasons.
-            onScratch: {
-              text: $_('p4.description3-on').replace('{brand}', FEEDBACK_PRIMARY.name),
-              href: FEEDBACK_PRIMARY.link
-            },
-            onGitHub: {
-              text: $_('p4.description3-on').replace('{brand}', FEEDBACK_SECONDARY.name),
-              href: FEEDBACK_SECONDARY.link
-            }
-          }}
-        />
-      </p>
-      <p class="disclaimer">
-        {$_('p4.disclaimer')}
-      </p>
-    </div>
-  </Section>
+{#if isImportingProject}
+  <ImportingProject on:cancel={() => {
+    isImportingProject = false;
+  }} />
+{/if}
 
-  {#if !isStandalone}
-    <News />
-  {/if}
+{#if !isStandalone}
+  <SiteHeader {site} />
+{/if}
 
-  {#if isSupported}
-    <SelectProject bind:projectData />
-  {:else}
-    <Section accent="#4C97FF">
-      <h2>{$_('p4.browserNotSupported')}</h2>
-      <p>{$_('p4.browserNotSupportedDescription')}</p>
-    </Section>
-  {/if}
-
-  {#if projectData}
+<main>
+  {#if !isSupported}
+    <h1>{$_('p4.browserNotSupported')}</h1>
+    <p>{$_('p4.browserNotSupportedDescription')}</p>
+  {:else if projectData}
     {#await getPackagerOptionsComponent()}
-      <Section center>
-        <Progress text={$_('p4.importingInterface')} />
-      </Section>
+      <p class="dim" role="status">{$_('p4.importingInterface')}</p>
     {:then { default: PackagerOptions }}
-      <div in:fade>
-        <PackagerOptions
-          projectData={projectData}
-          bind:title={title}
-        />
-      </div>
+      <PackagerOptions
+        bind:this={optionsPage}
+        {projectData}
+        bind:title
+        on:leave={goToStart}
+      />
     {:catch}
-      <Section center>
-        <p>
-          {$_('p4.unknownImportError')}
-        </p>
-      </Section>
+      <p role="alert">{$_('p4.unknownImportError')}</p>
     {/await}
+  {:else if packagedFiles}
+    {#key packagedFiles}
+      <Unpackage
+        bind:this={unpackagePage}
+        files={packagedFiles}
+        on:package={(e) => load({file: e.detail})}
+        on:leave={goToStart}
+      />
+    {/key}
+    <ErrorMessage />
+  {:else}
+    {#if !isStandalone}
+      <WorkshopTabs {site} />
+    {/if}
+    <Start
+      unpackaging={startsUnpackaging}
+      packageHref={isStandalone ? '' : `${site}/package/`}
+      initialLink={linkInAddress}
+      {rememberedFile}
+      {dropping}
+      on:files={(e) => openFiles(e.detail)}
+      on:link={(e) => load({link: e.detail})}
+    />
   {/if}
-
-  {#if $progress.visible}
-    <Section center>
-      <Progress progress={$progress.progress} text={$progress.text} />
-    </Section>
-  {/if}
-
-  <footer>
-    <div>
-      {#if PRIVACY_POLICY && !isStandalone}
-        <a href={PRIVACY_POLICY}>{$_('p4.privacy')}</a>
-        <span> - </span>
-      {/if}
-      <a href={FEEDBACK_PRIMARY.link}>{$_('p4.feedback')}</a>
-      {#if SOURCE_CODE}
-        <span> - </span>
-        <a href={SOURCE_CODE}>{$_('p4.sourceCode')}</a>
-      {/if}
-      {#if DONATE}
-        <!-- Donation link needs to be wrapped in another element so we can hide it in the Mac App Store -->
-        <span class="donate-link">
-          <span> - </span>
-          <a href={DONATE}>{$_('p4.donate')}</a>
-        </span>
-      {/if}
-    </div>
-    <div>
-      <a href="https://docs.turbowarp.org/packager">{$_('p4.documentation')}</a>
-    </div>
-    <div>
-      <SelectTheme />
-    </div>
-    <div>
-      <SelectLocale />
-    </div>
-  </footer>
 </main>
+
+<footer class:above-actions={projectData}>
+  <div class="links">
+    {#if PRIVACY_POLICY && !isStandalone}
+      <a href={PRIVACY_POLICY}>{$_('p4.privacy')}</a>
+    {/if}
+    <a href="https://docs.turbowarp.org/packager">{$_('p4.documentation')}</a>
+    <a href={FEEDBACK_PRIMARY.link}>{FEEDBACK_PRIMARY.name}</a>
+    <a href={FEEDBACK_SECONDARY.link}>{$_('p4.reportBug')}</a>
+    {#if SOURCE_CODE}
+      <a href={SOURCE_CODE}>{$_('p4.sourceCode')}</a>
+    {/if}
+    {#if DONATE}
+      <a class="donate-link" href={DONATE}>{$_('p4.donate')}</a>
+    {/if}
+    <label>
+      <span class="visually-hidden">{$_('site.theme')}</span>
+      <select class="select" bind:value={$theme}>
+        <option value="system">{$_('theme.system')}</option>
+        <option value="light">{$_('theme.light')}</option>
+        <option value="dark">{$_('theme.dark')}</option>
+      </select>
+    </label>
+    <label>
+      <span class="visually-hidden">{$_('site.language')}</span>
+      <select class="select" bind:value={$locale}>
+        {#each Object.entries(localeNames) as [code, name]}
+          <option value={code}>{name || code}</option>
+        {/each}
+      </select>
+    </label>
+  </div>
+  <p class="faint">
+    {$_('p4.disclaimer')}
+    {#if version}{version}{#if isStandalone}, <a href={WEBSITE}>{WEBSITE}</a>{/if}{/if}
+  </p>
+</footer>

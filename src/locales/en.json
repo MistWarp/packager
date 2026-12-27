@@ -182,134 +182,134 @@
       "string": "Runtime Options"
     },
     "storedWarning": {
-      "string": "Note: This project has settings stored in it, which may override these settings."
+      "string": "This project has settings stored in it, which may override these settings."
     },
     "turbo": {
-      "string": "Turbo Mode"
+      "string": "Turbo mode"
     },
     "framerate": {
-      "string": "Framerate"
+      "string": "Frames per second"
     },
     "interpolation": {
-      "string": "Interpolation"
+      "string": "Smoother motion (interpolation)"
     },
     "highQualityPen": {
-      "string": "High Quality Pen"
+      "string": "High quality pen"
     },
     "infiniteClones": {
-      "string": "Infinite Clones"
+      "string": "Unlimited clones"
     },
     "removeFencing": {
-      "string": "Remove Fencing"
+      "string": "Let sprites leave the stage (remove fencing)"
     },
     "removeMiscLimits": {
-      "string": "Remove Miscellaneous Limits"
+      "string": "Remove other Scratch limits"
     },
     "stage": {
       "string": "Stage",
       "developer_comment": "Header of option group related to the stage, its size, etc."
     },
     "stageSize": {
-      "string": "Custom Stage Size",
+      "string": "Stage size",
       "developer_comment": "Custom stage size option"
     },
     "preserveRatio": {
-      "string": "Preserve aspect ratio when resized (recommended)"
+      "string": "Keep the shape (recommended)"
     },
     "stretch": {
-      "string": "Stretch stage to fill screen without changing actual size (experimental)"
+      "string": "Stretch to fill the window (experimental)"
     },
     "dynamicResize": {
-      "string": "Dynamically resize size to match window size (experimental)"
+      "string": "Resize the stage to match the window (experimental)"
     },
     "username": {
-      "string": "Username (each \"#\" gets replaced with a random number)"
+      "string": "Player username (each # becomes a random number)"
     },
     "customUsernameWarning": {
       "string": "Be careful when changing the default username as it can cause connections to the default cloud variable server to be blocked. Only the default username is guaranteed to work.",
       "developer_comment": "Warning that appears when using custom username and cloud variables at the same time."
     },
     "closeWhenStopped": {
-      "string": "Close window when project stops",
+      "string": "Close the window when the project stops",
       "developer_comment": "Option to close the window containing the packaged project when all the scripts within a project have stopped running."
     },
     "autoplay": {
-      "string": "Start project automatically instead of showing a big green flag"
+      "string": "Start by itself"
     },
     "autoplayHint": {
-      "string": "Note: Many browsers will not allow websites to automatically play sound, so sounds might not play until the user interacts with the project."
+      "string": "Most browsers keep sound off until the player clicks."
     },
     "playerOptions": {
       "string": "Player Options",
       "developer_comment": "Player options section header"
     },
     "pageTitle": {
-      "string": "Page title"
+      "string": "Name"
     },
     "loadingScreen": {
-      "string": "Loading Screen",
+      "string": "Loading screen",
       "developer_comment": "Header of loading screen settings section"
     },
     "showProgressBar": {
-      "string": "Show progress bar"
+      "string": "Show a progress bar"
     },
     "loadingScreenText": {
-      "string": "Loading screen text"
+      "string": "Text"
     },
     "loadingScreenImage": {
-      "string": "Loading screen image"
+      "string": "Image"
     },
     "sizeNormal": {
-      "string": "Display at normal size"
+      "string": "Normal size"
     },
     "sizeStretch": {
-      "string": "Fill screen"
+      "string": "Fill the screen"
     },
     "loadingScreenTextPlaceholder": {
-      "string": "(Nothing)",
+      "string": "Nothing",
       "developer_comment": "Placeholder text for the 'Loading Screen Text' option"
     },
     "icon": {
-      "string": "Page icon"
+      "string": "Icon"
     },
     "controls": {
-      "string": "Controls",
+      "string": "Buttons above the stage",
       "developer_comment": "Controls section header"
     },
     "showFlag": {
-      "string": "Show green flag button in controls"
+      "string": "Green flag"
     },
     "showStop": {
-      "string": "Show stop sign button in controls"
+      "string": "Stop"
     },
     "showFullscreen": {
-      "string": "Show fullscreen button in controls"
+      "string": "Full screen"
     },
     "showPause": {
-      "string": "Show pause button in controls"
+      "string": "Pause"
     },
     "accentColor": {
-      "string": "Accent color (active/hovered controls, ask prompt, context menus)"
+      "string": "Buttons and highlights"
     },
     "controlsHelp": {
-      "string": "If all controls are disabled, the controls bar is removed entirely. If only fullscreen is enabled, it will always be located in the top left corner, not in the controls header."
+      "string": "With no buttons, the bar above the stage goes away. With only full screen, the button sits in the top left corner."
     },
     "colors": {
       "string": "Colors",
       "developer_comment": "Colors section header"
     },
     "backgroundColor": {
-      "string": "Background color"
+      "string": "Background"
     },
     "foregroundColor": {
-      "string": "Foreground color (progress bar, some icons, some text)"
+      "string": "Text, icons and progress bar"
     },
     "monitors": {
-      "string": "Monitors",
+      "string": "Variables and lists",
       "developer_comment": "Monitors refers to variable and list monitors/watchers/displays that display on the stage"
     },
     "editableLists": {
-      "string": "Editable lists"
+      "string": "Let players edit lists"
     },
     "variableColor": {
       "string": "Variable color",
@@ -324,40 +324,40 @@
       "developer_comment": "Input settings header"
     },
     "normalCursor": {
-      "string": "Normal cursor"
+      "string": "Normal"
     },
     "noCursor": {
-      "string": "No cursor"
+      "string": "Hidden"
     },
     "customCursor": {
-      "string": "Custom cursor"
+      "string": "Your own image"
     },
     "cursorCenter": {
-      "string": "Cursor center:",
+      "string": "Center of the image",
       "developer_comment": "Option to configure the center of a custom cursor. Followed by 'X: (input) Y: (input)'"
     },
     "automaticallyCenter": {
-      "string": "Automatically center",
+      "string": "Find the center",
       "developer_comment": "Button that automatically centers a custom cursor"
     },
     "cursorHelp": {
       "string": "Images up to 32x32 work best. Larger images may not work reliably."
     },
     "pointerlock": {
-      "string": "Lock mouse cursor",
+      "string": "Lock the mouse pointer inside the game",
       "developer_comment": "Option to enable pointerlock"
     },
     "pointerlockHelp": {
       "string": "Based on a TurboWarp Experiment."
     },
     "gamepad": {
-      "string": "Support USB or Bluetooth gamepads/controllers"
+      "string": "Support gamepads and controllers"
     },
     "gamepadHelp": {
       "string": "Based on the \"Gamepad support\" addon."
     },
     "cloudVariables": {
-      "string": "Cloud Variables",
+      "string": "Cloud variables",
       "developer_comment": "Cloud variables section header"
     },
     "noCloudVariables": {
@@ -365,11 +365,11 @@
       "developer_comment": "Message that appears when the project contain no cloud variables."
     },
     "mode": {
-      "string": "Mode",
+      "string": "What to do with them",
       "developer_comment": "Label to choose how to handle cloud variables"
     },
     "cloudVariablesHost": {
-      "string": "Cloud host",
+      "string": "Server",
       "developer_comment": "Option to use configure which cloud variable server to connect to"
     },
     "cloudSharing-help": {
@@ -395,28 +395,28 @@
       "developer_comment": "{server} is the address of the cloud variable server"
     },
     "cloudVariables-ws": {
-      "string": "Connect to cloud variable server"
+      "string": "Share between players"
     },
     "cloudVariables-ws-help": {
-      "string": "\"Connect to cloud variable server\" syncs variables with other users."
+      "string": "Values are shared with everyone who plays, through a server."
     },
     "cloudVariables-local": {
-      "string": "Store in local storage"
+      "string": "Save on each device"
     },
     "cloudVariables-local-help": {
-      "string": "\"Store in local storage\" stores variables on each user's computer and restores them when the project is opened. If a user has multiple windows/tabs of the project open, changes will sync between those windows."
+      "string": "Values are saved on each player's device and come back when they open the project again."
     },
     "cloudVariables-ignore": {
-      "string": "Ignore"
+      "string": "Treat as normal variables"
     },
     "cloudVariables-ignore-help": {
-      "string": "\"Ignore\" treats cloud variables like normal variables."
+      "string": "Values start fresh each time the project is opened."
     },
     "cloudVariables-custom": {
-      "string": "Advanced"
+      "string": "Choose for each variable"
     },
     "cloudVariables-custom-help": {
-      "string": "\"Advanced\" uses a different mode for each variable, so some variables can sync with other users but others can be stored locally, for example."
+      "string": "Pick one of the choices above for every cloud variable."
     },
     "advancedOptions": {
       "string": "Advanced Options"
@@ -426,24 +426,24 @@
       "developer_comment": "Text that can be clicked to expand the advanced options section."
     },
     "specialCloudBehaviors": {
-      "string": "Special cloud variable behaviors like HTMLifier",
+      "string": "Special cloud variables like HTMLifier",
       "developer_comment": "Do not translate 'HTMLifier'"
     },
     "unsafeCloudBehaviors": {
-      "string": "Additional unsafe special cloud behaviors"
+      "string": "Unsafe special cloud variables"
     },
     "unsafeCloudBehaviorsWarning": {
-      "string": "Unsafe cloud behaviors allows the packaged project to execute arbitrary code outside of the \"sandbox\" that projects are typically executed in. Depending on the environment you're packaging for, this grants projects full control over your computer, including the ability to install viruses. If you do not trust the project you're packaging, please turn off this option.",
+      "string": "This lets the project run its own code outside the sandbox. In an app, that gives it full control over the computer. Only turn it on for projects you trust.",
       "developer_comment": "Warning that appears when unsafe cloud behaviors is enabled."
     },
     "implicitCloudHint": {
       "string": "Tip: Any variable with a name starting with \"{cloud}\" will be converted to a cloud variable regardless of whether it was marked as one."
     },
     "enableCompiler": {
-      "string": "Enable Compiler"
+      "string": "Compiler"
     },
     "warpTimer": {
-      "string": "Warp Timer"
+      "string": "Warp timer"
     },
     "projectId": {
       "string": "Project ID"
@@ -452,29 +452,29 @@
       "string": "Project ID is used when connecting to a cloud variable server and storing local cloud variables. It can contain more than just numbers."
     },
     "packagedRuntime": {
-      "string": "Remove raw asset data after loading to save RAM",
+      "string": "Free memory after loading",
       "developer_comment": "An option in advanced options. RAM refers to computer memory."
     },
     "customExtensions": {
-      "string": "Custom extensions (one URL per line)"
+      "string": "Custom extensions (one address per line)"
     },
     "customExtensionsSecurity": {
-      "string": "Custom extensions are always run unsandboxed in the packager. Depending on the environment you're packaging for, this grants extensions full control over your computer, including the ability to install viruses. Don't use extensions you don't trust."
+      "string": "Custom extensions run without a sandbox. In an app, that gives them full control over the computer. Only add ones you trust."
     },
     "bakeExtensions": {
-      "string": "Try to embed cached copy of custom extensions instead of downloading them each time the project is run",
+      "string": "Keep a copy of the extensions in the file",
       "developer_comment": "Option that tries to store "
     },
     "customCSS": {
-      "string": "Custom CSS (Don't change if you don't know what you're doing!)",
+      "string": "Custom CSS",
       "developer_comment": "Do not translate 'CSS'"
     },
     "customJS": {
-      "string": "Custom JS (Don't change if you don't know what you're doing!)",
+      "string": "Custom JavaScript",
       "developer_comment": "Do not translate 'JS'"
     },
     "customCSP": {
-      "string": "Custom CSP (This can make your project less secure!!)",
+      "string": "Content security policy",
       "developer_comment": "Do not translate 'CSP'"
     },
     "environment": {
@@ -533,66 +533,66 @@
       "string": "Package name"
     },
     "packageNameHelp": {
-      "string": "Package name should be a unique name used only by your application. The same project should always have the same package name."
+      "string": "Keep it the same each time you package this project, and different from your other apps."
     },
     "version": {
       "string": "Version",
       "developer_comment": "Label for application version number input"
     },
     "versionHelp": {
-      "string": "Updating the version is completely optional and doesn't affect your project's behavior. It may appear in places like about screens depending on the environment. Should be formatted as X.Y.Z.",
+      "string": "Written as X.Y.Z.",
       "developer_comment": "Additional information about the version number option"
     },
     "initalWindowSize": {
-      "string": "Initial window size",
+      "string": "Open in",
       "developer_comment": "Name of setting to change the size of the window when the app first opens"
     },
     "startWindow": {
-      "string": "Start as window"
+      "string": "A window"
     },
     "startMaximized": {
-      "string": "Start as maximized window"
+      "string": "A maximized window"
     },
     "startFullscreen": {
-      "string": "Start in fullscreen"
+      "string": "Full screen"
     },
     "escapeBehavior": {
-      "string": "When escape key pressed",
+      "string": "Escape key",
       "developer_comment": "Name of setting to change what happens when someone presses escape"
     },
     "unFullscreenOnly": {
-      "string": "Leave fullscreen only",
+      "string": "Leaves full screen",
       "developer_comment": "When escape key pressed, leave fullscreen if in fullscreen, otherwise do nothing."
     },
     "exitOnly": {
-      "string": "Exit only",
+      "string": "Closes the app",
       "developer_comment": "When escape key pressed, always exit the app regardless of fullscreen mode."
     },
     "unFullscreenOrExit": {
-      "string": "Leave fullscreen or exit",
+      "string": "Leaves full screen, then closes the app",
       "developer_comment": "When escape key pressed, leave fullscreen if in fullscreen, otherwise exit."
     },
     "doNothing": {
-      "string": "Do nothing",
+      "string": "Does nothing",
       "developer_comment": "When escape key pressed, do nothing."
     },
     "windowControls": {
-      "string": "Window controls",
+      "string": "Window title bar",
       "developer_comment": "Name of setting to change whether the generated app has the window control bar (window title, close, minimize, maximize, etc.) provided by the OS."
     },
     "defaultControls": {
-      "string": "Default",
+      "string": "Shown",
       "developer_comment": "Uses the default window control bar (window title, close, minimize, maximize, etc.) provided by OS"
     },
     "noControls": {
-      "string": "Hidden (frameless)",
+      "string": "Hidden",
       "developer_comment": "Do not show the window control bar (window title, close, minimize, maximize, etc.) provided by OS. Some people call this 'frameless' mode."
     },
     "maxTextureDimension": {
-      "string": "Increase max vector costume resolution to make large costumes look better. May increase memory use and cause crashes."
+      "string": "Sharper large vector costumes (uses more memory)"
     },
     "steamworksExtension": {
-      "string": "Steamworks Extension",
+      "string": "Steamworks",
       "developer_comment": "Title of section that appears when using the Steamworks extension"
     },
     "steamworksMacWarning": {
@@ -640,15 +640,15 @@
       "developer_comment": "Button to preview the project"
     },
     "resetAll": {
-      "string": "Reset All Settings",
+      "string": "Reset all settings",
       "developer_comment": "Button that resets all settings"
     },
     "export": {
-      "string": "Export Settings",
+      "string": "Export settings",
       "developer_comment": "Button to export packager settings"
     },
     "import": {
-      "string": "Import Settings",
+      "string": "Import settings",
       "developer_comment": "Button to import packager settings"
     },
     "confirmImportUnsafe": {
@@ -672,10 +672,10 @@
   },
   "fileInput": {
     "select": {
-      "string": "Select or drop file"
+      "string": "Choose an image"
     },
     "clear": {
-      "string": "Clear Selection",
+      "string": "Remove",
       "developer_comment": "Button to unselect a file"
     },
     "selected": {
@@ -728,6 +728,375 @@
     "cancel": {
       "string": "Cancel",
       "description": "Button to cancel import"
+    }
+  },
+  "site": {
+    "workshop": {
+      "string": "Workshop"
+    },
+    "projects": {
+      "string": "Projects"
+    },
+    "community": {
+      "string": "Community"
+    },
+    "create": {
+      "string": "Create"
+    },
+    "search": {
+      "string": "Search MistWarp"
+    },
+    "themes": {
+      "string": "Themes"
+    },
+    "extensions": {
+      "string": "Extensions"
+    },
+    "documentation": {
+      "string": "Documentation"
+    },
+    "packager": {
+      "string": "Packager"
+    },
+    "theme": {
+      "string": "Theme"
+    },
+    "language": {
+      "string": "Language"
+    }
+  },
+  "start": {
+    "title": {
+      "string": "Package or unpackage a project"
+    },
+    "lead": {
+      "string": "Turn a project into a web page or app, or turn a packaged file back into a project."
+    },
+    "drop": {
+      "string": "Drop a file here"
+    },
+    "open": {
+      "string": "Open a file"
+    },
+    "types": {
+      "string": "A project ({project}) or a packaged file ({packaged})"
+    },
+    "choose": {
+      "string": "Choose a file"
+    },
+    "link": {
+      "string": "Or paste a Scratch project link"
+    },
+    "load": {
+      "string": "Load"
+    },
+    "packageHeading": {
+      "string": "Package"
+    },
+    "packageLead": {
+      "string": "Make one HTML file, a website, or an app for Windows, Mac or Linux."
+    },
+    "unpackageHeading": {
+      "string": "Unpackage"
+    },
+    "unpackageLead": {
+      "string": "Lost the original? Get the project file back out of a packaged one."
+    },
+    "private": {
+      "string": "Files are processed locally on your computer and never sent to any server."
+    },
+    "permission": {
+      "string": "Only use projects you made or have permission to use."
+    },
+    "unpackageTitle": {
+      "string": "Get a project back from a packaged file"
+    },
+    "unpackageIntro": {
+      "string": "Drop a packaged web page or zip to get the project file out of it."
+    },
+    "dropPackaged": {
+      "string": "Drop packaged files here"
+    },
+    "openPackaged": {
+      "string": "Open packaged files"
+    },
+    "packagedTypes": {
+      "string": "HTML or zip, one or many"
+    },
+    "chooseFiles": {
+      "string": "Choose files"
+    },
+    "supported": {
+      "string": "Works with files made by the MistWarp and TurboWarp packagers, forkphorus and HTMLifier. Script positions and comments may be missing."
+    },
+    "packageInstead": {
+      "string": "Package a project instead"
+    },
+    "cancel": {
+      "string": "Cancel"
+    },
+    "opening": {
+      "string": "Opening the project"
+    },
+    "oneProject": {
+      "string": "Package one project at a time."
+    },
+    "wrongType": {
+      "string": "This is not a project or a packaged file. Choose a {types} file."
+    },
+    "mistwarpLink": {
+      "string": "The packager can't open MistWarp links. Open the project in the editor, choose File, then Save to your computer, and drop that file here."
+    },
+    "damaged": {
+      "string": "This project file can't be opened. It may be damaged or incomplete."
+    }
+  },
+  "package": {
+    "title": {
+      "string": "Package {name}"
+    },
+    "another": {
+      "string": "Use another project"
+    },
+    "more": {
+      "string": "More actions"
+    },
+    "savedSettings": {
+      "string": "Saved settings"
+    },
+    "savedSettingsHelp": {
+      "string": "Export, import or reset everything"
+    },
+    "format": {
+      "string": "What to make"
+    },
+    "moreFormats": {
+      "string": "More formats"
+    },
+    "fewerFormats": {
+      "string": "Fewer formats"
+    },
+    "settings": {
+      "string": "Settings"
+    },
+    "changeIcon": {
+      "string": "Change icon"
+    },
+    "resetTab": {
+      "string": "Reset {name}"
+    },
+    "back": {
+      "string": "Back"
+    },
+    "look": {
+      "string": "Look"
+    },
+    "lookHelp": {
+      "string": "Colors, loading screen"
+    },
+    "playing": {
+      "string": "Playing"
+    },
+    "playingHelp": {
+      "string": "{fps} FPS, {width} × {height}"
+    },
+    "controls": {
+      "string": "Controls"
+    },
+    "controlsHelp": {
+      "string": "Buttons, mouse and gamepad"
+    },
+    "cloudHelp": {
+      "string": "Shared values"
+    },
+    "cloudNone": {
+      "string": "Not used in this project"
+    },
+    "app": {
+      "string": "App"
+    },
+    "appHelp": {
+      "string": "Version {version}"
+    },
+    "advanced": {
+      "string": "Advanced"
+    },
+    "advancedHelp": {
+      "string": "Extensions, custom code"
+    },
+    "windowSize": {
+      "string": "When the window changes size"
+    },
+    "mouse": {
+      "string": "Mouse and gamepad"
+    },
+    "pointer": {
+      "string": "Mouse pointer"
+    },
+    "imageSize": {
+      "string": "Image size"
+    },
+    "done": {
+      "string": "{name} is ready"
+    },
+    "doneHtml": {
+      "string": "{size}. Open it in any browser, or send it to someone."
+    },
+    "doneZip": {
+      "string": "{size}. Unzip it and upload everything inside to your website."
+    },
+    "doneApp": {
+      "string": "{size}. Unzip it to run the app."
+    },
+    "downloadAgain": {
+      "string": "Download again"
+    },
+    "tryAgain": {
+      "string": "Try again"
+    },
+    "previewBlocked": {
+      "string": "Your browser blocked the preview window. Allow popups for this site and try again."
+    },
+    "badImage": {
+      "string": "That image could not be opened."
+    },
+    "badSettings": {
+      "string": "That is not a packager settings file."
+    },
+    "invalid": {
+      "string": "Check the settings marked in red first."
+    },
+    "unknownError": {
+      "string": "That did not work"
+    },
+    "showDetails": {
+      "string": "Show details"
+    },
+    "keepSettings": {
+      "string": "Your settings are kept."
+    }
+  },
+  "formats": {
+    "html": {
+      "string": "Web page"
+    },
+    "htmlHelp": {
+      "string": "One file that opens anywhere"
+    },
+    "zip": {
+      "string": "Website"
+    },
+    "zipHelp": {
+      "string": "A zip to upload to a site"
+    },
+    "windows": {
+      "string": "Windows app"
+    },
+    "windowsHelp": {
+      "string": "32 and 64-bit"
+    },
+    "mac": {
+      "string": "Mac app"
+    },
+    "macHelp": {
+      "string": "Intel and Apple silicon"
+    },
+    "linux": {
+      "string": "Linux app"
+    },
+    "linuxHelp": {
+      "string": "64-bit"
+    }
+  },
+  "notes": {
+    "app": {
+      "string": "A web page is smaller and works on every device, including phones. Only make an app if you need one."
+    },
+    "zip": {
+      "string": "This is for publishing on a website. To send the project to a friend, make a web page instead."
+    },
+    "windows": {
+      "string": "The app is not signed, so Windows shows a warning the first time. Players can choose More info, then Run anyway."
+    },
+    "windowsExtras": {
+      "string": "To change the icon of the app file or make an installer, open the result in {link}."
+    },
+    "win32": {
+      "string": "This version works on most computers but can use less memory. If the project crashes, use the 64-bit version under More formats."
+    },
+    "mac": {
+      "string": "The app is not signed by Apple, so macOS shows a warning. Players need to right click the app in Finder, choose Open, then Open again."
+    },
+    "electron": {
+      "string": "Electron apps include a whole browser, so they are very large."
+    },
+    "linux": {
+      "string": "Start the app by running start.sh. Linux support is experimental."
+    },
+    "nwjs": {
+      "string": "NW.js support is old and may be removed. Use Electron instead. NW.js apps include a whole browser, so they are very large."
+    },
+    "webview": {
+      "string": "This kind of app is small and needs macOS 10.13 or later. Video sensing and loudness need macOS 12, and locking the mouse pointer does not work. For very large projects, use Electron under More formats."
+    }
+  },
+  "unpackage": {
+    "working": {
+      "string": "Unpackaging {done} of {total}"
+    },
+    "ready": {
+      "string": "{done} of {total} projects are ready"
+    },
+    "oneReady": {
+      "string": "Your project is ready"
+    },
+    "none": {
+      "string": "No project found"
+    },
+    "add": {
+      "string": "Add files"
+    },
+    "downloadAll": {
+      "string": "Download all"
+    },
+    "download": {
+      "string": "Download"
+    },
+    "again": {
+      "string": "Package again"
+    },
+    "from": {
+      "string": "{size}, from {name}"
+    },
+    "waiting": {
+      "string": "Waiting"
+    },
+    "busy": {
+      "string": "Reading the file"
+    },
+    "cancelled": {
+      "string": "Cancelled"
+    },
+    "permission": {
+      "string": "Ask the creator before you change or share a project you did not make. Script positions and comments may be missing."
+    },
+    "zipNeeded": {
+      "string": "This page was part of a website zip, and the project is in another file. Choose the whole zip instead."
+    },
+    "savedWhileRunning": {
+      "string": "This page was saved after the project had loaded, and by then the project is no longer in it. Download the original file and choose that one."
+    },
+    "noProject": {
+      "string": "There is no project in this file, or it was made by a packager we do not know."
+    },
+    "isProject": {
+      "string": "This is already a project file."
+    },
+    "packageIt": {
+      "string": "Package it"
+    },
+    "chooseZip": {
+      "string": "Choose the zip"
     }
   }
 }

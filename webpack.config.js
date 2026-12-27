@@ -76,6 +76,41 @@ const makeJavascriptRule = () => ({
   }
 });
 
+// fractch, isomorphic-git and libopus-wasm, which open .mwp files, are written for newer parsers.
+const makeProjectFileRules = () => [
+  {
+    test: /\.ts$/,
+    include: path.resolve(engine, '../modules'),
+    loader: 'babel-loader',
+    options: {
+      babelrc: false,
+      configFile: false,
+      plugins: ['@babel/plugin-transform-typescript'],
+      presets: ['@babel/preset-env']
+    }
+  },
+  {
+    test: /\.m?js$/,
+    type: 'javascript/auto',
+    loader: 'babel-loader',
+    include: [
+      path.resolve(engine, '../lib'),
+      /[\\/]node_modules[\\/](fractch|isomorphic-git|libopus-wasm)[\\/]/
+    ],
+    options: {
+      babelrc: false,
+      configFile: false,
+      compact: true,
+      presets: ['@babel/preset-env']
+    }
+  },
+  {
+    test: /[\\/]libopus\.generated\.mjs$/,
+    loader: path.resolve(__dirname, 'src', 'build', 'libopus-loader.js'),
+    enforce: 'pre'
+  }
+];
+
 const makeScaffolding = ({full}) => ({
   ...base,
   devtool: isProduction ? '' : 'source-map',
@@ -191,9 +226,12 @@ const makeWebsite = () => ({
       'cross-fetch$': require.resolve('cross-fetch/dist/browser-ponyfill.js', {
         paths: [path.dirname(require.resolve('@turbowarp/sbdl/package.json'))]
       }),
+      // webpack 4 does not read the exports map in package.json.
+      'fractch$': path.resolve(__dirname, 'node_modules/fractch/src/browser.js'),
+      'libopus-wasm$': path.resolve(__dirname, 'node_modules/libopus-wasm/dist/index.js'),
       svelte: path.resolve('node_modules', 'svelte')
     },
-    extensions: ['.mjs', '.js', '.svelte'],
+    extensions: ['.mjs', '.js', '.ts', '.svelte'],
     mainFields: ['svelte', 'browser', 'module', 'main']
   },
   optimization: {
@@ -206,6 +244,11 @@ const makeWebsite = () => ({
     rules: [
       makeJavascriptRule(),
       makeRoturSdkRule(),
+      ...makeProjectFileRules(),
+      {
+        test: /\.css$/i,
+        use: ['style-loader', 'css-loader']
+      },
       {
         test: /\.png|\.svg$/i,
         use: isStandalone ? {
