@@ -13,6 +13,7 @@
   import {recursivelySerializeBlobs, recursivelyDeserializeBlobs} from './blob-serializer';
   import {readAsText} from '@packager/common/readers';
   import merge from './merge';
+  import cleanOptions from './clean-options';
   import formatSize from './format-size';
   import {APP_NAME} from '../packager/brand';
   import {assignCloudServer, getCloudId, keepOwnCloudId} from './cloud-assignment';
@@ -55,6 +56,7 @@
   defaultOptions.extensions = projectData.project.analysis.extensions;
   const options = writablePersistentStore(`PackagerOptions.${projectData.uniqueId}`, defaultOptions);
 
+  cleanOptions($options, defaultOptions);
   // Compatibility with https://github.com/TurboWarp/packager/commit/f66199abd1c896c11aa69247275a1594fdfc95b8
   $options.extensions = $options.extensions.map(i => {
     if (typeof i === 'object' && i) return i.url || '';
@@ -273,6 +275,7 @@
       const copiedDefaultOptions = deepClone(defaultOptions);
       const mergedWithDefaults = merge(deserialized, copiedDefaultOptions);
 
+      cleanOptions(mergedWithDefaults, defaultOptions);
       keepOwnCloudId(mergedWithDefaults, usesAutomaticId, $options);
 
       const isUnsafe = Packager.usesUnsafeOptions(mergedWithDefaults);
@@ -383,12 +386,12 @@
   let menuOpen = false;
   let menu;
   const closeMenu = (e) => {
-    if (menuOpen && !menu.contains(e.target)) menuOpen = false;
+    if (menuOpen && !(menu && menu.contains(e.target))) menuOpen = false;
   };
   const closeMenuWithKey = (e) => {
     if (menuOpen && e.key === 'Escape') {
       menuOpen = false;
-      menu.querySelector('button').focus();
+      if (menu) menu.querySelector('button').focus();
     }
   };
   $: savedSettingsActions = [
@@ -402,7 +405,6 @@
 
   onDestroy(() => {
     phoneMedia.removeListener(updateLayout);
-    currentTask.abort();
     if (result) {
       URL.revokeObjectURL(result.url);
     }

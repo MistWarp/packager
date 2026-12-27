@@ -96,7 +96,7 @@
         packagedFiles = files;
       }
     } else if (action === 'settings') {
-      optionsPage.importOptionsFromFile(files[0]);
+      if (optionsPage) optionsPage.importOptionsFromFile(files[0]);
     } else if (action === 'too-many') {
       $error = new UserError($_('start.oneProject'));
     } else if (files.length) {
@@ -150,7 +150,7 @@
   };
   const handleDrop = (e) => {
     dropping = false;
-    if (hasFiles(e)) {
+    if (hasFiles(e) && !e.defaultPrevented) {
       e.preventDefault();
       if (isSupported) openFiles(e.dataTransfer.files);
     }

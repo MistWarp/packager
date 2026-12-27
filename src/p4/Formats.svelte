@@ -6,7 +6,8 @@
   export let target;
   export let isPhone = false;
 
-  let showOthers = !MAIN_FORMATS.some((format) => format.target === target);
+  let showOthers = false;
+  $: if (!MAIN_FORMATS.some((format) => format.target === target)) showOthers = true;
 </script>
 
 <style>

@@ -4,10 +4,11 @@ import {turnOpusIntoWav} from '@packager/../modules/sound-compression/index.ts';
 
 /**
  * @param {ArrayBuffer} buffer A .mwp file
+ * @param {AbortSignal} signal
  * @returns {Promise<ArrayBuffer>} The same project as an .sb3 file
  */
-const openMwp = async (buffer) => {
-  const project = new Blob([await readMwpProject(buffer)]);
+const openMwp = async (buffer, signal) => {
+  const project = new Blob([await readMwpProject(buffer, {signal})]);
   return (await turnOpusIntoWav(project, {hash: md5hex})).arrayBuffer();
 };
 

@@ -83,7 +83,7 @@ const loadProject = async (task, source) => {
   };
   try {
     const project = isMistWarp ?
-      await (await import(/* webpackChunkName: "open-mwp" */ './open-mwp')).default(buffer) :
+      await (await import(/* webpackChunkName: "open-mwp" */ './open-mwp')).default(buffer, controller.signal) :
       buffer;
     return {
       ...details,

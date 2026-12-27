@@ -61,7 +61,7 @@
   }
 </style>
 
-<div class="player" style:background={options.appearance.background} style:color={options.appearance.foreground} aria-hidden="true">
+<div class="player" style:background-color={options.appearance.background} style:color={options.appearance.foreground} aria-hidden="true">
   {#if hasBar}
     <div class="bar">
       {#if controls.greenFlag.enabled}<span style:color="#4cbf56"><Icon name="flag" size={16} /></span>{/if}
@@ -72,7 +72,7 @@
   {/if}
   <div class="stage" style:aspect-ratio={`${width} / ${height}`}>
     {#if options.autoplay}
-      <div class="list"><i style:background={options.monitors.variableColor}></i><i style:background={options.monitors.listColor}></i></div>
+      <div class="list"><i style:background-color={options.monitors.variableColor}></i><i style:background-color={options.monitors.listColor}></i></div>
     {:else}
       <div class="flag"><Icon name="flag" size={34} /></div>
     {/if}

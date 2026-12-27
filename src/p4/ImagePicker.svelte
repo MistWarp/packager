@@ -1,6 +1,6 @@
 <script>
   import {_} from '../locales';
-  import {onDestroy} from 'svelte';
+  import {readAsURL} from '@packager/common/readers';
 
   const ACCEPT = ['.png', '.jpg', '.jpeg', '.bmp', '.svg', '.ico', '.gif'];
 
@@ -8,15 +8,14 @@
   export let buttonText = '';
   let url = null;
 
-  const release = () => {
-    if (url) URL.revokeObjectURL(url);
+  // A data: address, because an SVG opened from a blob: address could run code on this site.
+  const showPicture = async (picture) => {
     url = null;
+    if (!picture) return;
+    const read = await readAsURL(picture);
+    if (picture === file) url = read;
   };
-  $: {
-    release();
-    if (file) url = URL.createObjectURL(file);
-  }
-  onDestroy(release);
+  $: showPicture(file);
 
   const setFile = (chosen) => {
     if (chosen && ACCEPT.some((ext) => chosen.name.toLowerCase().endsWith(ext))) {
@@ -32,7 +31,6 @@
   const handleDrop = (e) => {
     if (e.dataTransfer.files.length) {
       e.preventDefault();
-      e.stopPropagation();
       setFile(e.dataTransfer.files[0]);
     }
   };

@@ -63,8 +63,10 @@ const resetAll = () => db.deleteEverything();
 
 const writableFileStore = (key) => {
   let hasQueried = false;
+  let current = null;
   const store = writable(null, () => {
     const unsubscribe = store.subscribe((file) => {
+      current = file;
       if (hasQueried) {
         set(key, file)
           .catch((err) => {
@@ -81,7 +83,13 @@ const writableFileStore = (key) => {
         store.set(value);
       }
     });
-  return store;
+  return {
+    ...store,
+    // Inputs write their file back when they appear. That is not a change, and must not discard a finished package.
+    set: (file) => {
+      if (file !== current) store.set(file);
+    }
+  };
 };
 
 export default {

@@ -50,6 +50,7 @@
 
   export const add = (chosen) => {
     items = [...items, ...createItems(Array.from(chosen))];
+    cancelled = false;
     if (!working) start();
   };
 
