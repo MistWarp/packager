@@ -83,14 +83,17 @@ const loadProject = async (task, source) => {
     }
   };
   try {
-    const project = await openAnySize(source.file || buffer, async (anySize) => {
+    const open = async (anySize) => {
       if (isMistWarp) {
         const {default: openMwp} = await import(/* webpackChunkName: "open-mwp" */ './open-mwp');
         return openMwp(buffer, {signal: controller.signal, anySize});
       }
       if (!anySize) checkProjectSize(buffer);
       return buffer;
-    });
+    };
+    const project = await openAnySize(source.file || buffer, (anySize) => open(anySize).catch((e) => {
+      throw task.aborted ? new AbortError() : e;
+    }));
     return {
       ...details,
       size: buffer.byteLength,
