@@ -34,7 +34,7 @@
       "developer_comment": "Error displayed when the packager detects that you are using an old version and that you must refresh to continue."
     },
     "cannotAccessProject": {
-      "string": "Can't access project token. This usually means the project is unshared, never existed, the ID is invalid, or your network is blocking turbowarp.org.",
+      "string": "Can't access project token. This usually means the project is unshared, never existed, the ID is invalid, or your network is blocking mistwarp.org.",
       "developer_comment": "Part of the error modal when loading an unshared project."
     },
     "cannotAccessProjectCaching": {
@@ -143,6 +143,14 @@
     "invalidId": {
       "string": "Invalid project ID",
       "developer_comment": "Error message"
+    },
+    "importBusy": {
+      "string": "A lot of projects are being imported from Scratch right now. Try again in a minute, or save the project to your computer on Scratch (File > Save to your computer) and load the file instead.",
+      "developer_comment": "Error message when too many people are loading projects by ID"
+    },
+    "importUnavailable": {
+      "string": "Projects can't be loaded from Scratch right now. On Scratch, save the project to your computer (File > Save to your computer) and load the file instead.",
+      "developer_comment": "Error message when loading projects by ID is switched off or refused"
     },
     "invalidUrl": {
       "string": "Invalid URL",
