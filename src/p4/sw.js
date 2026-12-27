@@ -1,5 +1,5 @@
 // These will be replaced at build-time by generate-service-worker-plugin.js
-const ASSETS = [/* __ASSETS__ */];
+const ASSETS = __ASSETS__;
 const CACHE_NAME = __CACHE_NAME__;
 const IS_PRODUCTION = __IS_PRODUCTION__;
 
@@ -15,6 +15,8 @@ self.addEventListener('activate', event => {
     caches.keys().then(keys => Promise.all(keys.filter(i => i.startsWith('p4-') && i !== CACHE_NAME).map(i => caches.delete(i))))
   );
 });
+
+const matchCached = (req) => caches.open(CACHE_NAME).then((cache) => cache.match(req));
 
 const fetchWithTimeout = (req) => new Promise((resolve, reject) => {
   const timeout = setTimeout(reject, 5000);
@@ -39,11 +41,11 @@ self.addEventListener('fetch', event => {
     const immutable = !!relativePathname;
     if (immutable) {
       event.respondWith(
-        caches.match(new Request(url)).then((res) => res || fetch(event.request))
+        matchCached(new Request(url)).then((res) => res || fetch(event.request))
       );
     } else {
       event.respondWith(
-        fetchWithTimeout(event.request).catch(() => caches.match(new Request(url)))
+        fetchWithTimeout(event.request).catch(() => matchCached(new Request(url)))
       );
     }
   }
