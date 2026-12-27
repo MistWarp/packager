@@ -187,6 +187,10 @@ const makeWebsite = () => ({
     modules: engineModules,
     alias: {
       ...engineAliases,
+      // engineModules picks our newer cross-fetch for sbdl, whose calls then throw "Illegal invocation" in browsers.
+      'cross-fetch$': require.resolve('cross-fetch/dist/browser-ponyfill.js', {
+        paths: [path.dirname(require.resolve('@turbowarp/sbdl/package.json'))]
+      }),
       svelte: path.resolve('node_modules', 'svelte')
     },
     extensions: ['.mjs', '.js', '.svelte'],
