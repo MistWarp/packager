@@ -16,14 +16,9 @@ export const createItems = (files) => files.map((file) => ({
  * Unpackages one file at a time, so many large files do not fill the memory at once.
  * Files are only ever read as data. Nothing in them is run or added to the page.
  */
-export const unpackageItems = async (items, {isCancelled, onChange}) => {
+export const unpackageItems = async (items, {onChange}) => {
   for (const item of items) {
     if (item.status !== 'waiting') continue;
-    if (isCancelled()) {
-      item.status = 'cancelled';
-      onChange();
-      continue;
-    }
     item.status = 'busy';
     onChange();
     await pause();

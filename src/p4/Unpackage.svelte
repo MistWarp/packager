@@ -17,16 +17,13 @@
 
   let items = createItems(files);
   let working = false;
-  let cancelled = false;
   let heading;
   let input;
 
   const start = async () => {
     working = true;
-    cancelled = false;
     while (items.some((item) => item.status === 'waiting')) {
       await unpackageItems(items, {
-        isCancelled: () => cancelled,
         onChange: () => {
           items = items;
         }
@@ -50,8 +47,11 @@
 
   export const add = (chosen) => {
     items = [...items, ...createItems(Array.from(chosen))];
-    cancelled = false;
     if (!working) start();
+  };
+
+  const cancel = () => {
+    items = items.map((item) => (item.status === 'waiting' ? Object.assign(item, {status: 'cancelled'}) : item));
   };
 
   const describe = (item) => {
@@ -82,7 +82,7 @@
   };
 
   onDestroy(() => {
-    cancelled = true;
+    cancel();
   });
 </script>
 
@@ -153,7 +153,7 @@
   <div class="head">
     <h1 role="status">{heading}</h1>
     {#if working && items.length > 1}
-      <button class="button" on:click={() => { cancelled = true; }}>{$_('start.cancel')}</button>
+      <button class="button" on:click={cancel}>{$_('start.cancel')}</button>
     {:else if !working}
       <button class="button" on:click={choose}>{$_('unpackage.add')}</button>
       {#if done.length > 1}

@@ -1,5 +1,6 @@
+/** @jest-environment jsdom */
 import Packager from '@packager/packager/packager';
-import cleanOptions from '../../src/p4/clean-options';
+import cleanOptions from '@packager/settings/clean-options';
 
 test('settings the page can save are kept', () => {
   const options = Packager.DEFAULT_OPTIONS();
@@ -19,4 +20,16 @@ test('values that would add code or addresses to the page go back to the default
   options.cursor.type = 'url(https://example.com/a.png)';
   options.app.windowMode = 'other';
   expect(cleanOptions(options, Packager.DEFAULT_OPTIONS())).toEqual(Packager.DEFAULT_OPTIONS());
+});
+
+test('only pictures are kept as pictures', () => {
+  const options = Packager.DEFAULT_OPTIONS();
+  const png = new Blob(['a'], {type: 'image/png'});
+  options.app.icon = png;
+  options.cursor.custom = new Blob(['a'], {type: 'image/png"><script>1</script>'});
+  options.loadingScreen.image = new Blob(['a'], {type: 'text/html'});
+  cleanOptions(options, Packager.DEFAULT_OPTIONS());
+  expect(options.app.icon).toBe(png);
+  expect(options.cursor.custom).toBe(null);
+  expect(options.loadingScreen.image).toBe(null);
 });

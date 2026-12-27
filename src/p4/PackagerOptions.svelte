@@ -13,7 +13,7 @@
   import {recursivelySerializeBlobs, recursivelyDeserializeBlobs} from './blob-serializer';
   import {readAsText} from '@packager/common/readers';
   import merge from './merge';
-  import cleanOptions from './clean-options';
+  import cleanOptions from '@packager/settings/clean-options';
   import formatSize from './format-size';
   import {APP_NAME} from '../packager/brand';
   import {assignCloudServer, getCloudId, keepOwnCloudId} from './cloud-assignment';
