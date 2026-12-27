@@ -1,4 +1,4 @@
-import {CannotAccessProjectError, HTTPError, UserError} from '@packager/common/errors';
+import {CannotAccessProjectError, HTTPError, UnknownNetworkError, UserError} from '@packager/common/errors';
 import request from '@packager/common/request';
 import {_} from '../locales';
 
@@ -10,10 +10,13 @@ const getProjectMetadata = async (id) => {
     });
     return {title, token};
   } catch (e) {
-    if (e instanceof HTTPError) {
-      if (e.status === 404) {
-        throw new CannotAccessProjectError(`Cannot access project ${id}`);
-      }
+    if (e instanceof HTTPError && e.status === 404) {
+      throw new CannotAccessProjectError(`Cannot access project ${id}`);
+    }
+    if (e instanceof HTTPError && e.status === 400) {
+      throw new UserError(_.translate('select.invalidId'));
+    }
+    if (e instanceof HTTPError || e instanceof UnknownNetworkError) {
       throw new UserError(_.translate(e.status === 429 ? 'select.importBusy' : 'select.importUnavailable'));
     }
     throw e;

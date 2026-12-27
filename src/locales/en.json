@@ -149,8 +149,8 @@
       "developer_comment": "Error message when too many people are loading projects by ID"
     },
     "importUnavailable": {
-      "string": "Projects can't be loaded from Scratch right now. On Scratch, save the project to your computer (File > Save to your computer) and load the file instead.",
-      "developer_comment": "Error message when loading projects by ID is switched off or refused"
+      "string": "The packager can't load this project from Scratch. On Scratch, save the project to your computer (File > Save to your computer) and load the file instead.",
+      "developer_comment": "Error message when loading projects by ID is switched off or refused, or this copy of the packager is not allowed to do it"
     },
     "invalidUrl": {
       "string": "Invalid URL",
