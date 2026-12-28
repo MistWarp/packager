@@ -1,6 +1,6 @@
 {
   "name": "@turbowarp/packager",
-  "version": "3.4.1",
+  "version": "3.4.2",
   "description": "Converts Scratch projects into HTML files, zip archives, or executable programs for Windows, macOS, and Linux.",
   "main": "dist/packager.js",
   "scripts": {
@@ -68,7 +68,7 @@
     "rotur-sdk": "^3.9.1",
     "scratch-audio": "https://codeload.github.com/MistWarp/scratch-audio/tar.gz/cf0965f3dd17062107b670262773b94b30fd3a27",
     "scratch-render": "https://codeload.github.com/MistWarp/scratch-render/tar.gz/4e3af8b8dcb7e992b93f0d7b9a0ea91a8302111a",
-    "scratch-vm": "https://codeload.github.com/MistWarp/scratch-vm/tar.gz/89eaa013403e4f0bc057283e01e7c454c8f854c5",
+    "scratch-vm": "https://codeload.github.com/MistWarp/scratch-vm/tar.gz/4668c58559507d81f5b12a0a7b6397a3fc0e3be5",
     "style-loader": "^2.0.0",
     "svelte": "^3.44.3",
     "svelte-loader": "^3.1.2",
