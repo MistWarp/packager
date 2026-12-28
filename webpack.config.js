@@ -22,6 +22,7 @@ const engineModules = [path.resolve(__dirname, 'node_modules'), 'node_modules'];
 // cannot parse. rotur-sdk has the same problem and its own rule below.
 const engineUntranspiled = /node_modules[\\/]fake-indexeddb[\\/]/;
 const engineAliases = {
+  'scratch-vm/src/extensions/rotur/core$': require.resolve('scratch-vm/rotur'),
   'scratch-vm/rotur$': require.resolve('scratch-vm/rotur'),
   '@packager': engine,
   'virtual:packager-runtime$': path.resolve(__dirname, 'src', 'build', 'packager-runtime.js')
@@ -70,7 +71,7 @@ const makeJavascriptRule = () => ({
     engine,
     engineUntranspiled,
     path.dirname(require.resolve('scratch-vm')),
-    /node_modules[\\/]scratch-[^\\/]+[\\/]src/
+    /node_modules[\\/]scratch-[^\\/]+[\\/](?:dist[\\/])?src/
   ],
   options: {
     babelrc: false,
