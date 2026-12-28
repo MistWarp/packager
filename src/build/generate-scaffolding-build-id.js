@@ -23,7 +23,7 @@ const files = [
   ...getAllFiles('./{scaffolding,addons,common,packager}/**/*', engine),
   path.join(root, 'src', 'build', 'packager-runtime.js'),
   path.join(root, 'src', 'packager', 'brand.js'),
-  ...getAllFiles('./node_modules/scratch-vm/src/**/*'),
+  ...getAllFiles('**/*', path.dirname(require.resolve('scratch-vm'))),
   ...getAllFiles('./node_modules/scratch-render/src/**/*'),
   path.join(root, 'webpack.config.js'),
   path.join(root, 'package.json'),

@@ -1,11 +1,12 @@
 {
   "name": "@turbowarp/packager",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "description": "Converts Scratch projects into HTML files, zip archives, or executable programs for Windows, macOS, and Linux.",
   "main": "dist/packager.js",
   "scripts": {
     "start": "webpack serve",
     "clean": "rimraf dist",
+    "prebuild": "node node_modules/scratch-vm/scripts/install.cjs",
     "build": "npm run clean && webpack",
     "build-prod": "cross-env NODE_ENV=production npm run build",
     "link": "npm link --no-save ../scratch-vm ../scratch-render ../scratch-audio",
@@ -67,7 +68,7 @@
     "rotur-sdk": "^3.9.1",
     "scratch-audio": "https://codeload.github.com/MistWarp/scratch-audio/tar.gz/cf0965f3dd17062107b670262773b94b30fd3a27",
     "scratch-render": "https://codeload.github.com/MistWarp/scratch-render/tar.gz/4e3af8b8dcb7e992b93f0d7b9a0ea91a8302111a",
-    "scratch-vm": "https://codeload.github.com/MistWarp/scratch-vm/tar.gz/aa2e39448367bc67749edea96865f35450e1521b",
+    "scratch-vm": "https://codeload.github.com/MistWarp/scratch-vm/tar.gz/89eaa013403e4f0bc057283e01e7c454c8f854c5",
     "style-loader": "^2.0.0",
     "svelte": "^3.44.3",
     "svelte-loader": "^3.1.2",
